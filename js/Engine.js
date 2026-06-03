@@ -738,6 +738,7 @@ export class AssetLoader {
     constructor(engine) {
         this.engine = engine;
         this.textureLoader = new THREE.TextureLoader();
+        this.audioLoader = new THREE.AudioLoader();
         this.modelLoader = new GLTFLoader();
         this.RGBELoader = new RGBELoader();
     }
@@ -751,6 +752,10 @@ export class AssetLoader {
                     asset.data = texture;
                     console.log(`Texture loaded: ${asset.id} (${asset.path})`);
                     break;
+                case "audio":
+                    const sound = this.audioLoader.load(asset.path, resolve);
+                    asset.data = sound;
+                    console.log(`Sound loaded: ${asset.id} (${asset.path})`)
                 case "model":
                     const loader = this.modelLoader;
                     loader.load(asset.path, (gltf) => {
