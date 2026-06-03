@@ -3,7 +3,11 @@ import { GLTFLoader } from "./libs/GLTFLoader.js";
 import { RGBELoader } from "./libs/RGBELoader.js";
 import { clone } from "./libs/SkeletonUtils.js";
 
-class Vec3 {
+export const Enum = {
+    AssetLoadingMode: { OnStartup: 0, DynamicLoading: 1 }
+}
+
+export class Vec3 {
     constructor(x, y, z) {
         this.x = x;
         this.y = y;
@@ -28,7 +32,7 @@ class Vec3 {
     }
 }
 
-class AABB {
+export class AABB {
     constructor(x0, y0, z0, x1, y1, z1) {
         this.epsilon = 0.001;
         this.x0 = x0;
